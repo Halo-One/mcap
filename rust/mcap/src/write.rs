@@ -1812,10 +1812,7 @@ impl<W: Write + Seek> ChunkWriter<W> {
         let mut message_index_offsets: BTreeMap<u16, u64> = BTreeMap::new();
         let mut index_buf = Vec::new();
         for (channel_id, records) in self.indexes {
-            let position = match writer.stream_position() {
-                Ok(v) => v,
-                Err(err) => return Err((writer.finalize().0, err.into())),
-            };
+            let position = data_end + writer.position();
             let existing_offset = message_index_offsets.insert(channel_id, position);
             assert!(existing_offset.is_none());
 
